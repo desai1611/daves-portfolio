@@ -1,0 +1,112 @@
+// Single source of truth for the project cards and their detail pages.
+// Screenshots live in /public/projects; personal data in them is blurred.
+
+export const projects = [
+  {
+    slug: 'xs-hair-beauty',
+    category: 'main',
+    name: 'XS Hair & Beauty',
+    description: 'A real, in-use full stack salon website with 6 pages and an admin dashboard, built with JWT-secured authentication for managing bookings and content.',
+    tags: ['React', 'Vite', 'Tailwind', 'Node.js', 'Express', 'MongoDB'],
+    liveUrl: 'https://xs-hair-beauty.vercel.app',
+    repoUrl: 'https://github.com/desai1611/xs-hair-beauty',
+    role: 'Solo project: design, frontend, backend, deployment and ongoing maintenance. I look after the live site for the salon.',
+    overview: [
+      'XS Hair & Beauty is a neighbourhood hair and beauty salon in Auckland. They needed a website customers could actually book from, and a way for the owner to update services, prices, offers and photos without touching code.',
+      'I built the whole thing end to end: a fast public site, a REST API, and a private admin dashboard. Every page is driven from the database, so the salon can change content themselves while I focus on keeping the site running.',
+    ],
+    features: [
+      'Public site: Home, Hair Services, Beauty Services, Advanced Beauty, Products, Reviews and Contact',
+      'Booking form that saves to MongoDB and emails the salon automatically (Nodemailer)',
+      'JWT-secured admin dashboard with overview stats and a booking inbox with status tracking (New → Contacted → Completed)',
+      'Full CRUD screens for services, products, gallery, offers, transformations and reviews',
+      'Service and product search with category filters',
+      'Automated tests (Jest + Supertest backend, Vitest frontend) and GitHub Actions CI on every push',
+    ],
+    images: [
+      { src: '/projects/xs-home.webp', caption: 'Home page' },
+      { src: '/projects/xs-hair-services.webp', caption: 'Hair services, loaded from the database' },
+      { src: '/projects/xs-admin-overview.webp', caption: 'Admin dashboard overview (customer details blurred)' },
+      { src: '/projects/xs-admin-bookings.webp', caption: 'Booking inbox with status tracking (contact details blurred)' },
+    ],
+  },
+  {
+    slug: 'employee-service-recognition',
+    category: 'main',
+    name: 'Employee Service Recognition System',
+    description: 'A full-stack web application that helps organizations recognize employee service achievements by automatically identifying eligible employees, generating PDF certificates, and sending congratulatory emails.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'PDFKit', 'Nodemailer'],
+    repoUrl: 'https://github.com/desai1611/employee-service-recognition-system',
+    role: 'Solo project: data model, API, PDF and email pipeline, and the dashboard UI.',
+    overview: [
+      'Recognising long-serving staff is easy to forget and tedious to do by hand. HR has to work out who hit 5 or 10 years, make a certificate for each person and send it out.',
+      'This system automates the whole flow. An admin uploads a CSV of employees, and the app calculates years of service, flags who is eligible, generates a personalised PDF certificate and emails it with one click.',
+    ],
+    features: [
+      'CSV upload (Multer + CSV parser) that imports employee records into MongoDB',
+      'Automatic years-of-service calculation and 5-year / 10-year eligibility',
+      'Personalised PDF certificates generated on the fly with PDFKit',
+      'Congratulatory emails sent with Nodemailer, with the sent status tracked per employee',
+      'Dashboard with live analytics (total, 5-year, 10-year, emails sent) and a Recharts chart',
+      'Searchable, filterable employee directory with a "recognition only" view',
+    ],
+    images: [
+      { src: '/projects/esrs-dashboard.webp', caption: 'Recognition dashboard with live analytics' },
+      { src: '/projects/esrs-directory.webp', caption: 'Employee directory (names and emails blurred)' },
+      { src: '/projects/esrs-certificate.webp', caption: 'Auto-generated PDF certificate (sample data)' },
+    ],
+  },
+  {
+    slug: 'gold-next-move-lab',
+    category: 'side',
+    name: 'Gold Next-Move Lab',
+    description: 'A TradingView indicator for gold (XAUUSD) that shows a live WAIT / BUY / SELL call with entry, stop-loss and target, combining session timing, higher-timeframe trend, 28 candlestick patterns scored on live hit-rates, and news blackout windows.',
+    tags: ['Pine Script v6', 'TradingView', 'Technical Analysis'],
+    role: 'Solo side project, built out of curiosity about how far rule-based signals can go.',
+    overview: [
+      'I trade gold as a hobby using a price-action strategy, and I wanted one on-chart tool that answers a simple question: what should I do right now?',
+      'Gold Next-Move Lab is a ~700-line Pine Script v6 indicator. It turns a set of trading rules into a live action banner, draws entry, stop-loss and target levels on the chart, and keeps honest running statistics on how each rule has actually performed on that chart\'s history.',
+    ],
+    features: [
+      'Live action banner: WAIT (and why), SETUP, ARMED or NOW, with planned entry, stop-loss and target drawn on the chart',
+      'Session windows (London / New York) and higher-timeframe trend, read from the last closed candle so signals never repaint',
+      '28 candlestick patterns, each scored on its own live hit-rate, and only labelled when the numbers justify it',
+      'Double top / bottom detection with measured targets, plus key levels (prior-day high/low, Asia range)',
+      'News blackout windows around high-impact US data releases',
+      'Built-in trade manager and stats table (win %, average R, number of trades) per entry type',
+    ],
+    images: [
+      { src: '/projects/gold-lab-chart.webp', caption: 'Indicator running on XAUUSD, with action banner, levels and stats table' },
+    ],
+    note: 'A personal research tool, not financial advice.',
+  },
+  {
+    slug: 'gold-market-research',
+    category: 'side',
+    name: 'Gold Market Research & Backtesting',
+    description: 'A JavaScript toolkit that pulls TradingView bar data to test trading ideas: similar-candle (kNN) search, a logistic model and DXY / US10Y correlations. Honest result: direction is close to a coin flip, but candle range is predictable by time of day.',
+    tags: ['JavaScript', 'Statistics', 'kNN', 'Backtesting'],
+    role: 'Solo side project covering data collection, modelling and write-up.',
+    overview: [
+      'Before trusting any trading rule, I wanted to test it. I wrote a JavaScript toolkit that runs in the browser on a TradingView chart, pulls thousands of historical candles and backtests ideas against them.',
+      'The most useful result was a negative one: most "predict the next move" ideas land at about 50%. Reporting that honestly, instead of cherry-picking a lucky backtest, was the point of the project.',
+    ],
+    features: [
+      'Browser-console data pipeline that extracts OHLC bars straight from the TradingView chart',
+      'Candlestick-pattern hit-rates across ~9,800 hourly candles, split by trend and trading session',
+      'Similar-candle search (k-nearest neighbours) with walk-forward, out-of-sample testing',
+      'Logistic-regression model on 16 features, with a train/test split to avoid overfitting',
+      'Correlation and lead/lag analysis of gold against the US Dollar Index (DXY) and 10-year yield (US10Y)',
+    ],
+    stats: [
+      { value: '~50%', label: 'Candlestick patterns, next-candle direction (H1, 9,822 bars)' },
+      { value: '51.7%', label: 'kNN similar-candle search, out-of-sample' },
+      { value: '49.5%', label: 'Logistic model, 1-hour direction on unseen data' },
+      { value: '0.50', label: 'Correlation: time-of-day forecast vs actual candle range' },
+    ],
+    images: [],
+    note: 'Takeaway: direction is close to a coin flip, but volatility (candle range) is genuinely predictable.',
+  },
+];
+
+export const getProject = (slug) => projects.find((p) => p.slug === slug);

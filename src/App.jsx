@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
 import ParticleBackground from './components/ParticleBackground';
@@ -10,9 +11,28 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ProjectDetail from './pages/ProjectDetail';
+
+const SITE_TITLE = document.title;
+
+const Home = () => (
+  <>
+    <Navbar />
+    <main className="relative">
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Education />
+      <Contact />
+    </main>
+  </>
+);
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  // Loader only on first visit to the home page, not on project detail pages
+  const { pathname, hash } = useLocation();
+  const [isLoading, setIsLoading] = useState(pathname === '/');
 
   // Intersection Observer scroll reveal effect
   useEffect(() => {
@@ -47,6 +67,12 @@ function App() {
     // Adding slight delay to let elements register
     const timer = setTimeout(() => {
       targets.forEach((target) => observer.observe(target));
+      // Coming back from a detail page via /#projects: jump to that section
+      if (pathname === '/') {
+        document.title = SITE_TITLE;
+        const el = hash && document.getElementById(hash.slice(1));
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80 });
+      }
     }, 100);
 
     return () => {
@@ -54,7 +80,7 @@ function App() {
       targets.forEach((target) => observer.unobserve(target));
       observer.disconnect();
     };
-  }, [isLoading]);
+  }, [isLoading, pathname, hash]);
 
   return (
     <>
@@ -69,18 +95,11 @@ function App() {
           {/* Particle Background Canvas */}
           <ParticleBackground />
           
-          {/* Main Navigation */}
-          <Navbar />
-          
-          {/* Content Layout */}
-          <main className="relative">
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Education />
-            <Contact />
-          </main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
           
           {/* Footer */}
           <Footer />

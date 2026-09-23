@@ -1,6 +1,9 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { projects } from '../data/projects';
+import ProjectLinks from './ProjectLinks';
 
-const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl, labelPrefix = 'PROJECT' }) => {
+const ProjectCard = ({ slug, name, tags, description, index, liveUrl, repoUrl, labelPrefix = 'PROJECT' }) => {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -70,65 +73,23 @@ const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl, labelPr
           ))}
         </div>
 
-        {(liveUrl || repoUrl) && (
-          <div className="flex gap-3 mt-5">
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-space font-bold text-brand-near-black bg-brand-green px-4 py-2 rounded-md hover:opacity-80 transition-opacity"
-              >
-                Live Site ↗
-              </a>
-            )}
-            {repoUrl && (
-              <a
-                href={repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-space font-bold text-brand-green border border-brand-green/40 px-4 py-2 rounded-md hover:bg-brand-green/10 transition-colors"
-              >
-                Code ↗
-              </a>
-            )}
-          </div>
-        )}
+        <div className="flex flex-wrap gap-3 mt-5">
+          <Link
+            to={`/projects/${slug}`}
+            className="text-xs font-space font-bold text-white bg-brand-green px-4 py-2 rounded-md hover:opacity-80 transition-opacity"
+          >
+            View Details →
+          </Link>
+          <ProjectLinks liveUrl={liveUrl} repoUrl={repoUrl} />
+        </div>
       </div>
     </div>
   );
 };
 
 const Projects = () => {
-  const projects = [
-    {
-      name: 'XS Hair & Beauty',
-      description: 'A real, in-use full stack salon website with 6 pages and an admin dashboard, built with JWT-secured authentication for managing bookings and content.',
-      tags: ['React', 'Vite', 'Tailwind', 'Node.js', 'Express', 'MongoDB'],
-      liveUrl: 'https://xs-hair-beauty.vercel.app',
-      repoUrl: 'https://github.com/desai1611/xs-hair-beauty'
-    },
-    {
-      name: 'Employee Service Recognition System',
-      description: 'A full-stack web application that helps organizations recognize employee service achievements by automatically identifying eligible employees, generating PDF certificates, and sending congratulatory emails.',
-      tags: ['Node.js', 'Express', 'PDFKit', 'Nodemailer'],
-      repoUrl: 'https://github.com/desai1611/employee-service-recognition-system'
-    }
-  ];
-
-  // Self-driven work outside of study
-  const sideProjects = [
-    {
-      name: 'Gold Next-Move Lab',
-      description: 'A TradingView indicator for gold (XAUUSD) that shows a live WAIT / BUY / SELL call with entry, stop-loss and target, combining session timing, higher-timeframe trend, 28 candlestick patterns scored on live hit-rates, and news blackout windows.',
-      tags: ['Pine Script v6', 'TradingView', 'Technical Analysis']
-    },
-    {
-      name: 'Gold Market Research & Backtesting',
-      description: 'A JavaScript toolkit that pulls TradingView bar data to test trading ideas: similar-candle (kNN) search, a logistic model and DXY / US10Y correlations. Honest result: direction is close to a coin flip, but candle range is predictable by time of day.',
-      tags: ['JavaScript', 'Statistics', 'kNN', 'Backtesting']
-    }
-  ];
+  const mainProjects = projects.filter((p) => p.category === 'main');
+  const sideProjects = projects.filter((p) => p.category === 'side');
 
   return (
     <section
@@ -153,9 +114,10 @@ const Projects = () => {
 
         {/* Grid Container */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
-          {projects.map((project, idx) => (
+          {mainProjects.map((project, idx) => (
             <div key={project.name} className={`reveal delay-${(idx + 1) * 100}`}>
               <ProjectCard
+                slug={project.slug}
                 name={project.name}
                 tags={project.tags}
                 description={project.description}
@@ -181,6 +143,7 @@ const Projects = () => {
           {sideProjects.map((project, idx) => (
             <div key={project.name} className={`reveal delay-${(idx + 1) * 100}`}>
               <ProjectCard
+                slug={project.slug}
                 name={project.name}
                 tags={project.tags}
                 description={project.description}
