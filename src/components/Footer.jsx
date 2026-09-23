@@ -8,7 +8,7 @@ const Footer = () => {
         {/* Left text */}
         <div className="text-center md:text-left">
           <p className="font-space font-medium text-sm text-brand-gray/60 tracking-wider">
-            Built by <span className="text-white hover:text-brand-green transition-colors duration-300">Dave.</span> &copy; 2026
+            Built by <span className="text-white hover:text-brand-green transition-colors duration-300">Dhruv.</span> &copy; 2026
           </p>
           <p className="font-space text-[10px] text-brand-green/50 tracking-widest uppercase mt-1">
             Open to work in Auckland, NZ

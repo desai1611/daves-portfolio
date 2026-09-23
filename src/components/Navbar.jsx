@@ -76,7 +76,7 @@ const Navbar = () => {
           onClick={(e) => handleLinkClick(e, '#hero')}
           className="font-space font-bold text-2xl tracking-wide flex items-center select-none"
         >
-          <span className="text-white">Dave</span>
+          <span className="text-white">Dhruv</span>
           <span className="text-brand-green font-black text-3xl">.</span>
         </a>
 

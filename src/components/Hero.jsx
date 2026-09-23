@@ -77,7 +77,7 @@ const Hero = () => {
 
         {/* Heading */}
         <h1 className="font-space font-bold text-5xl md:text-8xl tracking-tight text-white mb-6 select-none">
-          Hi, I'm <span className="text-brand-green text-glow font-black">Dave</span>.
+          Hi, I'm <span className="text-brand-green text-glow font-black">Dhruv</span>.
         </h1>
 
         {/* Subtitle / Typist */}

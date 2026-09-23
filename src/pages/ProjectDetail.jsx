@@ -73,8 +73,8 @@ const ProjectDetail = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = project
-      ? `${project.name} | Dave Desai`
-      : 'Project not found | Dave Desai';
+      ? `${project.name} | Dhruv Desai`
+      : 'Project not found | Dhruv Desai';
   }, [project]);
 
   if (!project) {

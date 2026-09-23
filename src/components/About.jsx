@@ -17,7 +17,7 @@ const About = () => {
             01 / Introduction
           </p>
           <h2 className="font-space text-3xl md:text-5xl font-bold text-white tracking-tight">
-            Hi, I'm Dave.
+            Hi, I'm Dhruv.
           </h2>
           <div className="h-1 bg-brand-green w-12 mt-4 rounded-full"></div>
         </div>
