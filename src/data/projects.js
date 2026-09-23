@@ -60,12 +60,36 @@ export const projects = [
     slug: 'xauusd-impulse-strategy',
     category: 'side',
     name: 'XAUUSD Impulse Strategy',
+    description: 'A TradingView indicator for gold (XAUUSD) that shows a live WAIT / BUY / SELL call with entry, stop-loss and target, combining session timing, higher-timeframe trend, 28 candlestick patterns scored on live hit-rates, and news blackout windows.',
+    tags: ['Pine Script v6', 'TradingView', 'Technical Analysis'],
+    role: 'Solo side project, built out of curiosity about how far rule-based signals can go.',
+    overview: [
+      'I trade gold as a hobby using a price-action strategy, and I wanted one on-chart tool that answers a simple question: what should I do right now?',
+      'XAUUSD Impulse Strategy is a ~700-line Pine Script v6 indicator. It turns a set of trading rules into a live action banner, draws entry, stop-loss and target levels on the chart, and keeps honest running statistics on how each rule has actually performed on that chart\'s history.',
+    ],
+    features: [
+      'Live action banner: WAIT (and why), SETUP, ARMED or NOW, with planned entry, stop-loss and target drawn on the chart',
+      'Session windows (London / New York) and higher-timeframe trend, read from the last closed candle so signals never repaint',
+      '28 candlestick patterns, each scored on its own live hit-rate, and only labelled when the numbers justify it',
+      'Double top / bottom detection with measured targets, plus key levels (prior-day high/low, Asia range)',
+      'News blackout windows around high-impact US data releases',
+      'Built-in trade manager and stats table (win %, average R, number of trades) per entry type',
+    ],
+    images: [
+      { src: '/projects/gold-lab-chart.webp', caption: 'Running on a live XAUUSD chart in TradingView' },
+    ],
+    note: 'A personal research tool, not financial advice.',
+  },
+  {
+    slug: 'raja-rules-indicator',
+    category: 'side',
+    name: 'Raja Rules Indicator',
     description: "A TradingView indicator that turns Raja Banks' price-action method for gold into live, rule-based signals: four entry setups, top-down trend, auto-drawn zones, news blackouts, and a colour-coded NOW / LIVE / NEXT banner with entry, stop-loss and target.",
     tags: ['Pine Script v6', 'TradingView', 'Price Action'],
     role: 'Solo side project: I translated a discretionary trading method into exact, testable rules.',
     overview: [
       "I trade gold (XAUUSD) using Raja Banks' price-action method. It works, but it relies on judgement in the moment: is the trend up, is this a real pullback, is there enough room to the next zone? I wanted the chart to answer those questions for me, the same way every time.",
-      'XAUUSD Impulse Strategy is a ~670-line Pine Script v6 indicator that encodes the method as precise rules. It tells me whether to wait (and exactly why), shows the next setup before it triggers, manages the trade once it is live, and keeps an honest scorecard of how each setup has performed on the chart.',
+      'Raja Rules is a ~670-line Pine Script v6 indicator that encodes the method as precise rules. It tells me whether to wait (and exactly why), shows the next setup before it triggers, manages the trade once it is live, and keeps an honest scorecard of how each setup has performed on the chart.',
     ],
     features: [
       'Top-down trend: market structure (higher highs / lower lows) or EMA 50 on the 4-hour chart, checked against the daily. Built on closed candles, so signals never repaint',
