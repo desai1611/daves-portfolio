@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl }) => {
+const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl, labelPrefix = 'PROJECT' }) => {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -34,7 +34,7 @@ const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl }) => {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="bg-brand-near-black border border-brand-green/20 rounded-2xl p-8 transition-transform duration-300 ease-out shadow-2xl relative overflow-hidden flex flex-col justify-between group h-96 select-none"
+      className="bg-brand-near-black border border-brand-green/20 rounded-2xl p-8 transition-transform duration-300 ease-out shadow-2xl relative overflow-hidden flex flex-col justify-between group min-h-96 select-none"
       style={{ transformStyle: 'preserve-3d' }}
     >
       {/* Background radial gradient reveal */}
@@ -43,7 +43,7 @@ const ProjectCard = ({ name, tags, description, index, liveUrl, repoUrl }) => {
       {/* Header */}
       <div className="flex justify-between items-start" style={{ transform: 'translateZ(30px)' }}>
         <span className="font-space font-mono text-[10px] text-brand-green/50 tracking-widest">
-          PROJECT_0{index + 1}
+          {labelPrefix}_0{index + 1}
         </span>
       </div>
 
@@ -116,6 +116,20 @@ const Projects = () => {
     }
   ];
 
+  // Self-driven work outside of study
+  const sideProjects = [
+    {
+      name: 'Gold Next-Move Lab',
+      description: 'A TradingView indicator for gold (XAUUSD) that shows a live WAIT / BUY / SELL call with entry, stop-loss and target, combining session timing, higher-timeframe trend, 28 candlestick patterns scored on live hit-rates, and news blackout windows.',
+      tags: ['Pine Script v6', 'TradingView', 'Technical Analysis']
+    },
+    {
+      name: 'Gold Market Research & Backtesting',
+      description: 'A JavaScript toolkit that pulls TradingView bar data to test trading ideas: similar-candle (kNN) search, a logistic model and DXY / US10Y correlations. Honest result: direction is close to a coin flip, but candle range is predictable by time of day.',
+      tags: ['JavaScript', 'Statistics', 'kNN', 'Backtesting']
+    }
+  ];
+
   return (
     <section
       id="projects"
@@ -148,6 +162,30 @@ const Projects = () => {
                 index={idx}
                 liveUrl={project.liveUrl}
                 repoUrl={project.repoUrl}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Side projects */}
+        <div className="reveal mt-20 mb-10">
+          <h3 className="font-space text-2xl md:text-3xl font-bold text-white tracking-tight">
+            Side Projects
+          </h3>
+          <p className="text-brand-gray/60 text-sm mt-2 font-light">
+            Things I build outside of study, because I'm curious.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+          {sideProjects.map((project, idx) => (
+            <div key={project.name} className={`reveal delay-${(idx + 1) * 100}`}>
+              <ProjectCard
+                name={project.name}
+                tags={project.tags}
+                description={project.description}
+                index={idx}
+                labelPrefix="SIDE"
               />
             </div>
           ))}
