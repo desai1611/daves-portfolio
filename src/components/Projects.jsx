@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import ProjectLinks from './ProjectLinks';
 
-const ProjectCard = ({ slug, name, tags, description, index, liveUrl, repoUrl, labelPrefix = 'PROJECT' }) => {
+const ProjectCard = ({ slug, name, tags, description, index, liveUrl, liveLabel, repoUrl, labelPrefix = 'PROJECT' }) => {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -80,7 +80,7 @@ const ProjectCard = ({ slug, name, tags, description, index, liveUrl, repoUrl, l
           >
             View Details →
           </Link>
-          <ProjectLinks liveUrl={liveUrl} repoUrl={repoUrl} />
+          <ProjectLinks liveUrl={liveUrl} liveLabel={liveLabel} repoUrl={repoUrl} />
         </div>
       </div>
     </div>
@@ -123,6 +123,7 @@ const Projects = () => {
                 description={project.description}
                 index={idx}
                 liveUrl={project.liveUrl}
+                liveLabel={project.liveLabel}
                 repoUrl={project.repoUrl}
               />
             </div>
@@ -148,6 +149,9 @@ const Projects = () => {
                 tags={project.tags}
                 description={project.description}
                 index={idx}
+                liveUrl={project.liveUrl}
+                liveLabel={project.liveLabel}
+                repoUrl={project.repoUrl}
                 labelPrefix="SIDE"
               />
             </div>

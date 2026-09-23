@@ -57,15 +57,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'gold-next-move-lab',
+    slug: 'xauusd-impulse-strategy',
     category: 'side',
-    name: 'Gold Next-Move Lab',
+    name: 'XAUUSD Impulse Strategy',
     description: 'A TradingView indicator for gold (XAUUSD) that shows a live WAIT / BUY / SELL call with entry, stop-loss and target, combining session timing, higher-timeframe trend, 28 candlestick patterns scored on live hit-rates, and news blackout windows.',
     tags: ['Pine Script v6', 'TradingView', 'Technical Analysis'],
     role: 'Solo side project, built out of curiosity about how far rule-based signals can go.',
     overview: [
       'I trade gold as a hobby using a price-action strategy, and I wanted one on-chart tool that answers a simple question: what should I do right now?',
-      'Gold Next-Move Lab is a ~700-line Pine Script v6 indicator. It turns a set of trading rules into a live action banner, draws entry, stop-loss and target levels on the chart, and keeps honest running statistics on how each rule has actually performed on that chart\'s history.',
+      'XAUUSD Impulse Strategy is a ~700-line Pine Script v6 indicator. It turns a set of trading rules into a live action banner, draws entry, stop-loss and target levels on the chart, and keeps honest running statistics on how each rule has actually performed on that chart\'s history.',
     ],
     features: [
       'Live action banner: WAIT (and why), SETUP, ARMED or NOW, with planned entry, stop-loss and target drawn on the chart',
@@ -86,6 +86,8 @@ export const projects = [
     name: 'Gold Market Research & Backtesting',
     description: 'A JavaScript toolkit that pulls TradingView bar data to test trading ideas: similar-candle (kNN) search, a logistic model and DXY / US10Y correlations. Honest result: direction is close to a coin flip, but candle range is predictable by time of day.',
     tags: ['JavaScript', 'Statistics', 'kNN', 'Backtesting'],
+    liveUrl: 'https://claude.ai/artifact/5RzVSuqj7LxaY8H8BuJSJZ',
+    liveLabel: 'Research Report',
     role: 'Solo side project covering data collection, modelling and write-up.',
     overview: [
       'Before trusting any trading rule, I wanted to test it. I wrote a JavaScript toolkit that runs in the browser on a TradingView chart, pulls thousands of historical candles and backtests ideas against them.',
@@ -104,7 +106,11 @@ export const projects = [
       { value: '49.5%', label: 'Logistic model, 1-hour direction on unseen data' },
       { value: '0.50', label: 'Correlation: time-of-day forecast vs actual candle range' },
     ],
-    images: [],
+    images: [
+      { src: '/projects/research-report-hero.webp', caption: 'Published research report' },
+      { src: '/projects/research-report-results.webp', caption: 'The bottom line: direction ≈ 50/50, range is forecastable' },
+      { src: '/projects/research-report-candle.webp', caption: 'Explainer built from a real 15-minute XAUUSD candle' },
+    ],
     note: 'Takeaway: direction is close to a coin flip, but volatility (candle range) is genuinely predictable.',
   },
 ];

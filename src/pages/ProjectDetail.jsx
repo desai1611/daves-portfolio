@@ -114,7 +114,7 @@ const ProjectDetail = () => {
 
           {(project.liveUrl || project.repoUrl) && (
             <div className="flex flex-wrap gap-3 mt-6">
-              <ProjectLinks liveUrl={project.liveUrl} repoUrl={project.repoUrl} />
+              <ProjectLinks liveUrl={project.liveUrl} liveLabel={project.liveLabel} repoUrl={project.repoUrl} />
             </div>
           )}
         </header>
