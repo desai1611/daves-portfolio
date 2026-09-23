@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,87 +6,49 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: #0A0A0A;
-    color: #FFFFFF;
+    background-color: #03060c;
+    color: #e9eef5;
     font-family: 'Inter', sans-serif;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  ::selection {
+    background: rgba(255, 217, 138, 0.3);
+    color: #fff;
   }
-  ::-webkit-scrollbar-track {
-    background: #0A0A0A;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #00665E;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #008f83;
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #03060c; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 217, 138, 0.35); border-radius: 4px; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 1px solid #ffd98a;
+    outline-offset: 4px;
   }
 }
 
-/* Custom utility classes */
-.text-glow {
-  text-shadow: 0 0 10px rgba(0, 102, 94, 0.5);
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Elements animated by GSAP start hidden only when JS + motion are on */
+.js-motion [data-reveal] { opacity: 0; }
+
+/* Section eyebrow: "01 — Bearings" */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffd98a;
 }
 
-.border-glow {
-  box-shadow: 0 0 15px rgba(0, 102, 94, 0.2);
-}
+/* Hairline rule used across sections */
+.rule { height: 1px; background: linear-gradient(90deg, rgba(233, 238, 245, 0.25), rgba(233, 238, 245, 0)); }
 
-.border-glow-hover:hover {
-  box-shadow: 0 0 25px rgba(0, 102, 94, 0.45);
-  border-color: #00665E;
-}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* Hide default cursor on devices that support hover */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  a, button, [role="button"], input, select, textarea {
-    cursor: none;
-  }
-}
-
-/* Animation utilities */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.reveal-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Smooth reveal delays */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
-
-/* Pulse Glow Keyframes */
-@keyframes borderPulse {
-  0% {
-    border-color: rgba(0, 102, 94, 0.4);
-    box-shadow: 0 0 5px rgba(0, 102, 94, 0.1);
-  }
-  100% {
-    border-color: rgba(0, 102, 94, 1);
-    box-shadow: 0 0 15px rgba(0, 102, 94, 0.3);
-  }
-}
-
-.pulse-border {
-  animation: borderPulse 2s infinite alternate;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

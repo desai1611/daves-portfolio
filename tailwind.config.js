@@ -7,27 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          green: '#00665E',
-          'green-glow': 'rgba(0, 102, 94, 0.35)',
-          black: '#0A0A0A',
-          'near-black': '#111111',
-          gray: '#E5E5E5',
-        }
+        night: {
+          DEFAULT: '#03060c',
+          900: '#050a14',
+          800: '#0b1422',
+        },
+        ink: '#e9eef5',
+        gold: {
+          DEFAULT: '#ffd98a',
+          deep: '#e0a82e',
+        },
       },
       fontFamily: {
-        space: ['"Space Grotesk"', 'sans-serif'],
-        inter: ['Inter', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        deva: ['"Tiro Devanagari Sanskrit"', 'serif'],
       },
-      animation: {
-        'pulse-glow': 'pulseGlow 2s infinite alternate',
-      },
-      keyframes: {
-        pulseGlow: {
-          '0%': { boxShadow: '0 0 5px rgba(0, 102, 94, 0.2)' },
-          '100%': { boxShadow: '0 0 20px rgba(0, 102, 94, 0.6)' },
-        }
-      }
     },
   },
   plugins: [],

@@ -1,90 +1,109 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { gsap, reducedMotion } from '../lib/motion';
+import useReveal from '../lib/useReveal';
+import SectionHeader from './SectionHeader';
+
+// Each group is drawn as a constellation: six key skills as stars (x, y in a 300×220 box),
+// joined by `lines` (pairs of star indexes). The full list sits underneath.
+const constellations = [
+  {
+    name: 'Frontend',
+    latin: 'Interfacia',
+    stars: [
+      ['React', 40, 60], ['Vite', 105, 30], ['Tailwind CSS', 170, 72],
+      ['React Router', 150, 150], ['Hooks', 230, 120], ['Responsive Design', 70, 175],
+    ],
+    lines: [[0, 1], [1, 2], [2, 4], [2, 3], [3, 5], [5, 0]],
+    all: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Hooks', 'State Management', 'Responsive Design',
+      'CSS Flexbox', 'CSS Grid', 'Mobile-First', 'Component Architecture'],
+  },
+  {
+    name: 'Backend',
+    latin: 'Servitor',
+    stars: [
+      ['Node.js', 55, 45], ['Express.js', 135, 80], ['REST API', 215, 40],
+      ['JWT', 190, 150], ['Nodemailer', 110, 175], ['Protected Routes', 30, 130],
+    ],
+    lines: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 0]],
+    all: ['Node.js', 'Express.js', 'REST API', 'JWT', 'Authentication', 'Nodemailer', 'Middleware',
+      'Protected Routes', 'Admin Dashboard'],
+  },
+  {
+    name: 'Data & DevOps',
+    latin: 'Deployus',
+    stars: [
+      ['MongoDB', 60, 150], ['Mongoose', 40, 70], ['Git', 125, 110],
+      ['GitHub', 170, 40], ['Vercel', 235, 95], ['Railway', 205, 175],
+    ],
+    lines: [[1, 0], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
+    all: ['MongoDB', 'Mongoose', 'MongoDB Atlas', 'CRUD Operations', 'Git', 'GitHub', 'Vercel', 'Railway',
+      'Cloud Deployment', 'Environment Variables', 'API Integration'],
+  },
+];
+
+const Constellation = ({ c }) => (
+  <svg viewBox="0 0 300 220" className="w-full h-auto overflow-visible" role="img" aria-label={`${c.name} skills constellation`}>
+    {c.lines.map(([a, b], i) => {
+      const [, x1, y1] = c.stars[a];
+      const [, x2, y2] = c.stars[b];
+      return (
+        <line key={i} data-line x1={x1} y1={y1} x2={x2} y2={y2}
+          stroke="rgba(255,217,138,0.45)" strokeWidth="0.8" pathLength="1" strokeDasharray="1" />
+      );
+    })}
+    {c.stars.map(([label, x, y], i) => (
+      <g key={label} data-star>
+        <circle cx={x} cy={y} r="7" fill="rgba(255,217,138,0.12)" />
+        <circle cx={x} cy={y} r={i === 0 ? 3 : 2.2} fill="#ffd98a" />
+        <text x={x} y={y + 17} textAnchor="middle" fill="rgba(233,238,245,0.85)"
+          style={{ font: '500 8.5px Inter, sans-serif', letterSpacing: '0.04em' }}>
+          {label}
+        </text>
+      </g>
+    ))}
+  </svg>
+);
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Frontend Engineering',
-      skills: [
-        'React', 'Vite', 'Tailwind CSS', 'React Router', 'Hooks', 
-        'State Management', 'Responsive Design', 'CSS Flexbox', 
-        'CSS Grid', 'Mobile-First', 'Component Architecture'
-      ]
-    },
-    {
-      title: 'Backend Development',
-      skills: [
-        'Node.js', 'Express.js', 'REST API', 'JWT', 'Authentication', 
-        'Nodemailer', 'Middleware', 'Protected Routes', 'Admin Dashboard'
-      ]
-    },
-    {
-      title: 'Database & DevOps',
-      skills: [
-        'MongoDB', 'Mongoose', 'MongoDB Atlas', 'CRUD Operations', 'Git', 
-        'GitHub', 'Vercel', 'Railway', 'Cloud Deployment', 
-        'Environment Variables', 'API Integration'
-      ]
-    }
-  ];
+  const root = useRef(null);
+  useReveal(root);
+
+  useLayoutEffect(() => {
+    if (reducedMotion) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('[data-constellation]').forEach((el) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 60%', scrub: 1 } });
+        tl.fromTo(el.querySelectorAll('[data-star]'), { opacity: 0, scale: 0.4, transformOrigin: 'center' },
+          { opacity: 1, scale: 1, stagger: 0.08, ease: 'back.out(2)' })
+          .fromTo(el.querySelectorAll('[data-line]'), { strokeDashoffset: 1 },
+            { strokeDashoffset: 0, stagger: 0.1, ease: 'none' }, 0.2);
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section
-      id="skills"
-      className="py-24 px-6 md:px-12 bg-brand-black relative overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Glow backdrop */}
-        <div className="absolute right-0 bottom-0 w-[300px] h-[300px] rounded-full bg-brand-green/5 blur-[90px] pointer-events-none -z-10" />
+    <section id="skills" ref={root} className="relative px-6 md:px-10 py-28 md:py-40">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader number="02" label="Constellations" title="What I navigate by.">
+          Every sky has its patterns. These are mine: the tools I reach for, grouped the way I actually use them.
+        </SectionHeader>
 
-        {/* Section header */}
-        <div className="reveal mb-16">
-          <p className="font-space text-brand-green text-xs uppercase tracking-widest mb-2 font-bold">
-            02 / Expertise
-          </p>
-          <h2 className="font-space text-3xl md:text-5xl font-bold text-white tracking-tight">
-            Tech Stack
-          </h2>
-          <div className="h-1 bg-brand-green w-12 mt-4 rounded-full"></div>
-        </div>
-
-        {/* Grid of categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => {
-            // Add a staggered reveal delay based on category index
-            const delayClass = index === 0 ? 'delay-100' : index === 1 ? 'delay-200' : 'delay-300';
-            
-            return (
-              <div
-                key={category.title}
-                className={`reveal ${delayClass} bg-brand-near-black border border-brand-green/15 rounded-xl p-8 hover:border-brand-green/45 transition-colors duration-500 shadow-xl relative overflow-hidden group`}
-              >
-                {/* Decorative glowing card accent */}
-                <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-green to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                {/* Index marker */}
-                <div className="font-space font-mono text-[10px] text-brand-green/40 mb-4 tracking-widest">
-                  STACK_SPEC_0{index + 1}
-                </div>
-
-                <h3 className="font-space font-bold text-lg md:text-xl text-white mb-6">
-                  {category.title}
-                </h3>
-
-                {/* Skill Pills */}
-                <div className="flex flex-wrap gap-2.5">
-                  {category.skills.map((skill, sIdx) => (
-                    <span
-                      key={skill}
-                      className="px-3.5 py-1.5 bg-brand-black/40 border border-brand-green/20 rounded-md text-brand-gray text-xs font-space font-medium tracking-wide transition-all duration-300 hover:text-white hover:border-brand-green hover:shadow-[0_0_10px_rgba(0,102,94,0.25)] select-none"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+        <div className="grid md:grid-cols-3 gap-14 md:gap-10">
+          {constellations.map((c) => (
+            <div key={c.name} data-constellation>
+              <Constellation c={c} />
+              <div className="mt-6 flex items-baseline justify-between border-t border-ink/10 pt-4">
+                <h3 className="font-serif text-2xl">{c.name}</h3>
+                <span className="font-serif italic text-sm text-ink/40">{c.latin}</span>
               </div>
-            );
-          })}
+              <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-ink/55">
+                {c.all.map((s, i) => (
+                  <li key={s}>{s}{i < c.all.length - 1 && <span className="text-gold/50 ml-3">·</span>}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
