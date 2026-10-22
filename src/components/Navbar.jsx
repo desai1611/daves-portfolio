@@ -57,6 +57,16 @@ const Navbar = () => {
               </a>
             </li>
           ))}
+          <li>
+            <Link
+              to="/blog"
+              className={`font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-gold ${
+                pathname.startsWith('/blog') ? 'text-gold' : 'text-ink/60'
+              }`}
+            >
+              Blog
+            </Link>
+          </li>
         </ul>
 
         <button
@@ -79,6 +89,12 @@ const Navbar = () => {
               </a>
             </li>
           ))}
+          <li>
+            <Link to="/blog" onClick={() => setOpen(false)} className="flex items-baseline gap-4">
+              <span className="font-mono text-[10px] text-gold">0{links.length + 1}</span>
+              <span className="font-serif text-3xl">Blog</span>
+            </Link>
+          </li>
         </ul>
       )}
     </header>

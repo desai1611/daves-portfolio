@@ -10,6 +10,8 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './pages/ProjectDetail';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 import { ScrollTrigger, resetScroll, scrollToTarget, startSmoothScroll } from './lib/motion';
 
 const SITE_TITLE = document.title;
@@ -50,6 +52,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />

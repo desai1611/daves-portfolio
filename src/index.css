@@ -47,6 +47,30 @@ html.lenis, html.lenis body { height: auto; }
 /* Hairline rule used across sections */
 .rule { height: 1px; background: linear-gradient(90deg, rgba(233, 238, 245, 0.25), rgba(233, 238, 245, 0)); }
 
+/* Long-form blog text */
+.prose-night { color: rgba(233, 238, 245, 0.8); font-size: 1.125rem; line-height: 1.8; }
+.prose-night > * + * { margin-top: 1.4em; }
+.prose-night h2 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 300; color: #e9eef5;
+  font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin-top: 2.2em;
+}
+.prose-night h2::before { content: '✦ '; color: #ffd98a; font-size: 0.6em; vertical-align: middle; }
+.prose-night h3 { color: #e9eef5; font-weight: 600; margin-top: 1.8em; }
+.prose-night a { color: #ffd98a; text-decoration: underline; text-underline-offset: 3px; }
+.prose-night strong { color: #fff; font-weight: 600; }
+.prose-night code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: #ffd98a;
+  background: rgba(255, 217, 138, 0.08); border: 1px solid rgba(255, 217, 138, 0.15);
+  padding: 0.1em 0.4em; border-radius: 4px;
+}
+.prose-night pre { background: #050a14; border: 1px solid rgba(233, 238, 245, 0.1); padding: 1.2em; border-radius: 10px; overflow-x: auto; }
+.prose-night pre code { background: none; border: 0; padding: 0; color: #e9eef5; }
+.prose-night ul, .prose-night ol { padding-left: 1.4em; }
+.prose-night ul { list-style: disc; } .prose-night ol { list-style: decimal; }
+.prose-night li + li { margin-top: 0.4em; }
+.prose-night blockquote { border-left: 2px solid #ffd98a; padding-left: 1.2em; font-style: italic; color: rgba(233, 238, 245, 0.7); }
+.prose-night img { border-radius: 10px; border: 1px solid rgba(233, 238, 245, 0.1); }
+
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
