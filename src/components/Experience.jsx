@@ -15,10 +15,11 @@ const roles = [
       'Gathered requirements with the salon owner and produced the data model, wireframes and plan before writing code',
       'Built and launched xshairbeauty.nz end to end: React frontend, Express + MongoDB API and a JWT-secured admin dashboard',
       'Connected online booking to the salon’s Fresha account and mirrored all 66 services and prices',
-      'Set up hosting (Cloudflare + Railway), the custom domain, automated tests and CI, and local SEO',
+      'Hardened it for production: rate limiting, CORS allow-list, input validation, spam protection and security headers',
+      'Set up hosting (Cloudflare + Railway), the custom domain, CI with API and UI test suites, and SEO verified in Google Search Console and Bing',
       'Maintain the live site and now building the salon’s booking and business management system',
     ],
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind', 'Jest', 'GitHub Actions'],
+    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind', 'Jest', 'Vitest', 'GitHub Actions', 'Cloudflare'],
   },
 ];
 

@@ -15,7 +15,7 @@ export const projects = [
     stats: [
       { value: '66', label: 'services and prices mirrored from the salon’s Fresha booking system' },
       { value: '7', label: 'public pages, plus a secure admin dashboard' },
-      { value: 'CI', label: 'automated tests run on every push before deploy' },
+      { value: '2', label: 'test suites (API and UI) run by CI on every push' },
       { value: 'Live', label: 'on the salon’s own domain, xshairbeauty.nz' },
     ],
     overview: [
@@ -27,13 +27,17 @@ export const projects = [
       'One-tap booking through Fresha, plus Call and WhatsApp buttons that stay on screen on mobile',
       'JWT-secured admin dashboard: enquiry inbox with status tracking, and add / edit / delete for services, products, gallery, offers and reviews',
       'A chat assistant that answers common questions (hours, location, booking, products) in the salon’s own words',
-      'Local SEO: per-page titles and descriptions, local-business markup, sitemap and link-preview images',
-      'Jest + Supertest tests and GitHub Actions CI; frontend on Cloudflare, API and MongoDB on Railway, auto-deployed from main',
+      'Security hardening: Helmet, a CORS allow-list, rate limits on login and enquiries, input validation and sanitising, a honeypot spam trap and security headers',
+      'SEO: unique title and description on every page, local-business markup, robots.txt and sitemap; verified in Google Search Console and Bing, all 7 pages submitted for indexing',
+      'Tests on both sides (Jest + Supertest with an in-memory MongoDB; Vitest + Testing Library) run by GitHub Actions on every push',
+      'Hosting I set up and run: frontend on Cloudflare, API and MongoDB on Railway, custom domain and HTTPS via Cloudflare, auto-deployed from main',
+      'A safe content workflow: export/import scripts that sync services, products and reviews to production without touching enquiries or admin accounts',
     ],
     results: [
       'The salon owner updates services, prices, offers and photos themselves, with no developer needed',
       'Customers can see all 66 services with prices and book online 24/7',
-      'Every enquiry is captured in one inbox instead of being lost across calls and messages',
+      'Every website enquiry is saved to one admin inbox and handed off to WhatsApp, instead of being lost across calls and messages',
+      'The site is verified with Google and Bing, so the salon can be found when people search for it',
     ],
     images: [
       { src: '/projects/xs-home.webp', caption: 'Home page on the live site, xshairbeauty.nz' },

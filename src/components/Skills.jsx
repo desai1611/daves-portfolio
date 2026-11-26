@@ -26,7 +26,7 @@ const constellations = [
     ],
     lines: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 0]],
     all: ['Node.js', 'Express', 'REST APIs', 'C#', 'ASP.NET Core', 'EF Core', 'JWT authentication', 'Role-based access',
-      'Middleware', 'PDFKit', 'Nodemailer'],
+      'API security (Helmet, CORS, rate limiting, validation)', 'PDFKit', 'Nodemailer'],
   },
   {
     name: 'Data, testing & DevOps',
@@ -36,8 +36,8 @@ const constellations = [
       ['GitHub Actions', 170, 40], ['Cloudflare', 235, 95], ['Railway', 205, 175],
     ],
     lines: [[1, 0], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
-    all: ['MongoDB', 'Mongoose', 'Jest', 'Supertest', 'xUnit', 'Git & GitHub', 'GitHub Actions CI', 'Cloudflare', 'Railway',
-      'Vercel', 'Custom domains & DNS'],
+    all: ['MongoDB', 'Mongoose', 'Jest', 'Supertest', 'Vitest', 'Testing Library', 'xUnit', 'Git & GitHub', 'GitHub Actions CI',
+      'Cloudflare', 'Railway', 'Vercel', 'Custom domains & DNS', 'Google Search Console'],
   },
 ];
 
