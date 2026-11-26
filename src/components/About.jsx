@@ -4,13 +4,13 @@ import useReveal from '../lib/useReveal';
 import SectionHeader from './SectionHeader';
 
 const statement =
-  'I build clean frontends and solid backends, then put them in front of real people. One pixel and one endpoint at a time.';
+  'I turn a messy business problem into software people actually use: planned properly, built end to end, and looked after once it’s live.';
 
 const facts = [
-  ['Based in', 'Auckland, NZ · 36.8° S'],
-  ['Studying', 'Bachelor of IT (Software Dev), Whitecliffe'],
-  ['Graduating', 'September 2026'],
-  ['Focus', 'React · Node.js · Express · MongoDB'],
+  ['Based in', 'Auckland, New Zealand'],
+  ['Available', 'Full-time roles · freelance'],
+  ['Stack', 'React · Node.js · .NET · TypeScript'],
+  ['Degree', 'Bachelor of Applied IT (Software Dev), Whitecliffe, 2026'],
 ];
 
 const About = () => {
@@ -32,7 +32,7 @@ const About = () => {
   return (
     <section id="about" ref={root} className="relative px-6 md:px-10 py-28 md:py-40">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader number="01" label="Bearings" title="Hi, I’m Dhruv." />
+        <SectionHeader number="01" label="About" title="Hi, I’m Dhruv." />
 
         <p data-statement className="font-serif font-light text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.2] max-w-5xl">
           {statement.split(' ').map((w, i) => (
@@ -42,24 +42,18 @@ const About = () => {
 
         <div className="mt-20 grid md:grid-cols-2 gap-14">
           <div className="space-y-5 text-ink/70 leading-relaxed">
-            <p data-reveal className="inline-flex items-center gap-3 text-sm text-gold">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-60" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-gold" />
-              </span>
-              Currently open to work in Auckland
+            <p data-reveal>
+              I’m a full-stack developer in Auckland and a 2026 graduate of Whitecliffe’s Bachelor of Applied IT (Software
+              Development). I build web apps where a clear, fast interface sits on top of reliable, well-tested server logic.
             </p>
             <p data-reveal>
-              I’m completing my Bachelor of IT (Software Development) in Auckland. I like building web apps where a clear,
-              fast interface sits on top of reliable, well-structured server logic.
+              My strongest work is real client work. I planned, built and launched the website for XS Hair &amp; Beauty, and I
+              still run it: hosting, domain, updates and fixes. I’m now building their booking and business management system.
             </p>
             <p data-reveal>
-              Most of my work is in JavaScript: React, Node.js, Express and MongoDB. I care about clean component code,
-              sensible architecture, and deploying things that solve real problems, like the salon site I built and still look after.
-            </p>
-            <p data-reveal>
-              Outside of client work I research markets with code, and I report what I find honestly, even when the answer is
-              “it’s a coin flip”.
+              Day to day I work in React, Node.js, Express and MongoDB, and I’ve added C#, ASP.NET Core, EF Core and xUnit to
+              that. I care about planning before coding, small testable functions, and reading how an app already works before
+              changing it.
             </p>
           </div>
 

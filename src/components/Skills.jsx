@@ -10,34 +10,34 @@ const constellations = [
     name: 'Frontend',
     latin: 'Interfacia',
     stars: [
-      ['React', 40, 60], ['Vite', 105, 30], ['Tailwind CSS', 170, 72],
-      ['React Router', 150, 150], ['Hooks', 230, 120], ['Responsive Design', 70, 175],
+      ['React', 40, 60], ['TypeScript', 105, 30], ['Tailwind CSS', 170, 72],
+      ['Next.js', 150, 150], ['Vite', 230, 120], ['Responsive UI', 70, 175],
     ],
     lines: [[0, 1], [1, 2], [2, 4], [2, 3], [3, 5], [5, 0]],
-    all: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Hooks', 'State Management', 'Responsive Design',
-      'CSS Flexbox', 'CSS Grid', 'Mobile-First', 'Component Architecture'],
+    all: ['React', 'TypeScript', 'JavaScript', 'Next.js', 'Vite', 'Tailwind CSS', 'React Router', 'State management',
+      'Responsive, mobile-first UI', 'Local SEO'],
   },
   {
     name: 'Backend',
     latin: 'Servitor',
     stars: [
-      ['Node.js', 55, 45], ['Express.js', 135, 80], ['REST API', 215, 40],
-      ['JWT', 190, 150], ['Nodemailer', 110, 175], ['Protected Routes', 30, 130],
+      ['Node.js', 55, 45], ['Express', 135, 80], ['REST APIs', 215, 40],
+      ['ASP.NET Core', 190, 150], ['C#', 110, 175], ['EF Core', 30, 130],
     ],
     lines: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 0]],
-    all: ['Node.js', 'Express.js', 'REST API', 'JWT', 'Authentication', 'Nodemailer', 'Middleware',
-      'Protected Routes', 'Admin Dashboard'],
+    all: ['Node.js', 'Express', 'REST APIs', 'C#', 'ASP.NET Core', 'EF Core', 'JWT authentication', 'Role-based access',
+      'Middleware', 'PDFKit', 'Nodemailer'],
   },
   {
-    name: 'Data & DevOps',
+    name: 'Data, testing & DevOps',
     latin: 'Deployus',
     stars: [
-      ['MongoDB', 60, 150], ['Mongoose', 40, 70], ['Git', 125, 110],
-      ['GitHub', 170, 40], ['Vercel', 235, 95], ['Railway', 205, 175],
+      ['MongoDB', 60, 150], ['Jest', 40, 70], ['xUnit', 125, 110],
+      ['GitHub Actions', 170, 40], ['Cloudflare', 235, 95], ['Railway', 205, 175],
     ],
     lines: [[1, 0], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
-    all: ['MongoDB', 'Mongoose', 'MongoDB Atlas', 'CRUD Operations', 'Git', 'GitHub', 'Vercel', 'Railway',
-      'Cloud Deployment', 'Environment Variables', 'API Integration'],
+    all: ['MongoDB', 'Mongoose', 'Jest', 'Supertest', 'xUnit', 'Git & GitHub', 'GitHub Actions CI', 'Cloudflare', 'Railway',
+      'Vercel', 'Custom domains & DNS'],
   },
 ];
 
@@ -85,8 +85,8 @@ const Skills = () => {
   return (
     <section id="skills" ref={root} className="relative px-6 md:px-10 py-28 md:py-40">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader number="02" label="Constellations" title="What I navigate by.">
-          Every sky has its patterns. These are mine: the tools I reach for, grouped the way I actually use them.
+        <SectionHeader number="05" label="Skills" title="What I work with.">
+          The tools I use in production, grouped the way I actually use them.
         </SectionHeader>
 
         <div className="grid md:grid-cols-3 gap-14 md:gap-10">

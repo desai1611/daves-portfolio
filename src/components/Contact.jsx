@@ -27,13 +27,12 @@ const Contact = () => {
   return (
     <section id="contact" ref={root} className="relative px-6 md:px-10 pt-28 md:pt-40 pb-16">
       <div className="max-w-7xl mx-auto">
-        <p data-reveal className="eyebrow">05 — Signal</p>
+        <p data-reveal className="eyebrow">07 — Contact</p>
         <h2 data-reveal="0.08" className="font-serif font-light text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.95] tracking-[-0.02em] mt-4">
-          Lost? <span className="italic text-gold">Look up.</span>
-          <br />Then say hello.
+          Let’s work <span className="italic text-gold">together.</span>
         </h2>
         <p data-reveal="0.14" className="mt-6 text-ink/60 max-w-xl">
-          I’m open to junior developer roles and freelance work in Auckland or remote. The quickest way to reach me is email.
+          Hiring a developer, or need something built for your business? I’m open to full-time roles and freelance projects, in Auckland or remote. Email is the quickest way to reach me.
         </p>
 
         <div data-reveal="0.2" className="mt-12 flex flex-wrap items-center gap-4">

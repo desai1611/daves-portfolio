@@ -23,31 +23,48 @@ const Hero = () => {
   return (
     <section id="hero" ref={root} className="relative min-h-[100svh] flex items-end px-6 md:px-10 pt-28 pb-24 md:pb-28">
       <div data-h="copy" className="max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl">
-          <p data-h="deva" className="font-deva text-2xl text-gold">ध्रुव</p>
-          <h1 className="font-serif font-light text-[clamp(3rem,8.5vw,8rem)] leading-[0.95] tracking-[-0.02em] mt-2">
-            <span className="block overflow-hidden pb-1"><span data-h="line" className="block">The star that</span></span>
-            <span className="block overflow-hidden pb-2"><span data-h="line" className="block italic text-gold">doesn’t move.</span></span>
+        <div className="max-w-3xl">
+          <p data-h="deva" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-deva text-2xl text-gold">ध्रुव</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink/60">Dhruv Desai · Full-stack developer · Auckland</span>
+          </p>
+          <h1 className="font-serif font-light text-[clamp(2.8rem,7.5vw,7rem)] leading-[0.98] tracking-[-0.02em] mt-4">
+            <span className="block overflow-hidden pb-1"><span data-h="line" className="block">I build web apps</span></span>
+            <span className="block overflow-hidden pb-2"><span data-h="line" className="block italic text-gold">businesses rely on.</span></span>
           </h1>
-          <p data-h="fade" className="mt-6 text-ink/70 text-base md:text-lg leading-relaxed max-w-xl">
-            In Sanskrit, <span className="text-ink">Dhruv</span> is the pole star: the one fixed point the whole sky turns
-            around. You can’t see it from Auckland, where I live. <span className="text-ink">So I built one.</span>
+          <p data-h="fade" className="mt-6 text-ink/75 text-base md:text-lg leading-relaxed max-w-2xl">
+            Full-stack developer working across <span className="text-ink">React, Node.js and .NET</span>. I designed, built
+            and still run the live website for <span className="text-ink">XS Hair &amp; Beauty</span>, from the database to the domain.
           </p>
-          <p data-h="fade" className="mt-3 text-ink/70 text-base md:text-lg leading-relaxed max-w-xl">
-            I’m Dhruvraj Desai, a full-stack developer. Everything here orbits around one thing: shipping software that works.
+          <p data-h="fade" className="mt-3 text-ink/50 text-sm md:text-base leading-relaxed max-w-2xl">
+            Dhruv is Sanskrit for the pole star: the one fixed point you can navigate by. Dependable is the plan.
           </p>
-          <div data-h="fade" className="mt-9 flex flex-wrap gap-3">
+          <p data-h="fade" className="mt-7 inline-flex items-center gap-3 text-sm text-gold">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-gold" />
+            </span>
+            Available now for full-time roles and freelance projects
+          </p>
+          <div data-h="fade" className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="#contact"
+              onClick={(e) => { e.preventDefault(); scrollToTarget('#contact'); }}
+              className="px-6 py-3 rounded-full bg-gold text-night text-sm font-medium hover:bg-white transition-colors"
+            >
+              Hire me
+            </a>
             <a
               href="#projects"
               onClick={(e) => { e.preventDefault(); scrollToTarget('#projects'); }}
-              className="px-6 py-3 rounded-full bg-gold text-night text-sm font-medium hover:bg-white transition-colors"
+              className="px-6 py-3 rounded-full border border-ink/25 text-sm hover:border-gold hover:text-gold transition-colors"
             >
               See my work
             </a>
             <a
               href="/resume.pdf"
               download="Dhruvraj_Desai_CV.pdf"
-              className="px-6 py-3 rounded-full border border-ink/25 text-sm hover:border-gold hover:text-gold transition-colors"
+              className="px-3 py-3 text-sm text-ink/70 underline underline-offset-4 decoration-ink/30 hover:text-gold hover:decoration-gold transition-colors"
             >
               Download CV
             </a>

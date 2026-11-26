@@ -4,10 +4,10 @@ import { scrollToTarget } from '../lib/motion';
 
 const links = [
   { name: 'About', id: 'about' },
-  { name: 'Skills', id: 'skills' },
+  { name: 'Experience', id: 'experience' },
   { name: 'Work', id: 'projects' },
-  { name: 'Education', id: 'education' },
-  { name: 'Contact', id: 'contact' },
+  { name: 'Services', id: 'services' },
+  { name: 'Skills', id: 'skills' },
 ];
 
 const Navbar = () => {
@@ -45,7 +45,7 @@ const Navbar = () => {
           Dhruv <span className="text-gold">✦</span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-7">
           {links.map((l) => (
             <li key={l.id}>
               <a
@@ -67,10 +67,19 @@ const Navbar = () => {
               Blog
             </Link>
           </li>
+          <li>
+            <a
+              href="/#contact"
+              onClick={(e) => go(e, 'contact')}
+              className="px-4 py-2 rounded-full bg-gold text-night text-xs font-medium hover:bg-white transition-colors"
+            >
+              Hire me
+            </a>
+          </li>
         </ul>
 
         <button
-          className="md:hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink/80"
+          className="lg:hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink/80"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label="Toggle menu"
@@ -80,7 +89,7 @@ const Navbar = () => {
       </nav>
 
       {open && (
-        <ul className="md:hidden px-6 pb-8 pt-2 space-y-5">
+        <ul className="lg:hidden px-6 pb-8 pt-2 space-y-5">
           {links.map((l, i) => (
             <li key={l.id}>
               <a href={`/#${l.id}`} onClick={(e) => go(e, l.id)} className="flex items-baseline gap-4">
@@ -94,6 +103,11 @@ const Navbar = () => {
               <span className="font-mono text-[10px] text-gold">0{links.length + 1}</span>
               <span className="font-serif text-3xl">Blog</span>
             </Link>
+          </li>
+          <li>
+            <a href="/#contact" onClick={(e) => go(e, 'contact')} className="inline-block mt-2 px-6 py-3 rounded-full bg-gold text-night text-sm font-medium">
+              Hire me
+            </a>
           </li>
         </ul>
       )}

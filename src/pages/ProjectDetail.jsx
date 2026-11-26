@@ -77,7 +77,7 @@ const ProjectDetail = () => {
         <BackLink />
 
         <header className="mt-10 mb-14">
-          <p data-reveal className="eyebrow">{project.category === 'side' ? 'Side research' : 'Project'} · {String(idx + 1).padStart(2, '0')}</p>
+          <p data-reveal className="eyebrow">{project.kind || (project.category === 'side' ? 'Data & research' : 'Project')}</p>
           <h1 data-reveal="0.06" className="font-serif font-light text-[clamp(2.6rem,7vw,6rem)] leading-[1] tracking-[-0.02em] mt-4">
             {project.name}
           </h1>
@@ -110,13 +110,13 @@ const ProjectDetail = () => {
         <div className="grid lg:grid-cols-[1.6fr_1fr] gap-14">
           <div className="space-y-14">
             <section>
-              <h2 data-reveal className="eyebrow mb-5">Overview</h2>
+              <h2 data-reveal className="eyebrow mb-5">{project.results ? 'The brief' : 'Overview'}</h2>
               <div className="space-y-5 text-ink/75 leading-relaxed text-lg">
                 {project.overview.map((para) => <p key={para} data-reveal>{para}</p>)}
               </div>
             </section>
             <section>
-              <h2 data-reveal className="eyebrow mb-5">Key features</h2>
+              <h2 data-reveal className="eyebrow mb-5">What I built</h2>
               <ul>
                 {project.features.map((f) => (
                   <li key={f} data-reveal className="flex gap-4 py-4 border-t border-ink/10 text-ink/75 leading-relaxed">
@@ -128,7 +128,19 @@ const ProjectDetail = () => {
           </div>
 
           <aside className="space-y-8 lg:pt-12">
-            <div data-reveal className="border-t border-gold/40 pt-5">
+            {project.results && (
+              <div data-reveal className="border-t border-gold/40 pt-5">
+                <h2 className="eyebrow mb-3">Results</h2>
+                <ul className="space-y-3">
+                  {project.results.map((r) => (
+                    <li key={r} className="flex gap-3 text-ink/80 leading-relaxed">
+                      <span className="text-gold shrink-0">→</span><span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div data-reveal className="border-t border-ink/15 pt-5">
               <h2 className="eyebrow mb-3">My role</h2>
               <p className="text-ink/75 leading-relaxed">{project.role}</p>
             </div>
@@ -142,7 +154,7 @@ const ProjectDetail = () => {
         </div>
 
         <Link to={`/projects/${next.slug}`} className="group block mt-28 pt-10 border-t border-ink/10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/50">Next orbit</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/50">Next project</p>
           <p className="font-serif font-light text-[clamp(2rem,5vw,4rem)] leading-tight mt-3 group-hover:text-gold transition-colors">
             {next.name} →
           </p>

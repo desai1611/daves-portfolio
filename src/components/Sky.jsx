@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { projects } from '../data/projects';
+import { projects as allProjects } from '../data/projects';
+
+// Hero orbits: main work plus one research entry, not every research page
+const projects = allProjects.filter((p) => p.category === 'main' || p.slug === 'gold-market-research');
 import { reducedMotion, skyState } from '../lib/motion';
 
 // Long-exposure night sky: every star traces an arc around one fixed point, the pole star (Dhruv).
@@ -85,7 +88,7 @@ const Sky = () => {
       }
 
       const P = Math.min(W, H) * 0.62;
-      const showLabels = onHomeRef.current && window.scrollY < H * 0.5;
+      const showLabels = onHomeRef.current && W >= 768 && window.scrollY < H * 0.5;
       orbiters.forEach((o, i) => {
         const r = o.f * P, a1 = o.a + angle;
         const x = cx + Math.cos(a1) * r, y = cy + Math.sin(a1) * r;

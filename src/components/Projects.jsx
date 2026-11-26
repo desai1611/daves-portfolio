@@ -18,6 +18,7 @@ const ProjectRow = ({ project, index, onHover }) => (
         <span className="block font-serif font-light text-[clamp(1.6rem,3.6vw,3rem)] leading-tight group-hover:text-gold group-hover:translate-x-2 transition-all duration-500">
           {project.name}
         </span>
+        {project.kind && <span className="block mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70">{project.kind}</span>}
         <span className="block md:hidden mt-2 text-sm text-ink/50">{project.tags.slice(0, 3).join(' · ')}</span>
       </span>
       <span className="hidden md:block text-sm text-ink/50 leading-relaxed pr-6">{project.tags.join(' · ')}</span>
@@ -59,24 +60,40 @@ const Projects = () => {
   return (
     <section id="projects" ref={root} className="relative px-6 md:px-10 py-28 md:py-40">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader number="03" label="Orbits" title="Things I’ve shipped.">
-          Real products with real users. Open any of them for the full story and screenshots.
+        <SectionHeader number="03" label="Selected work" title="Things I’ve shipped.">
+          Each one opens as a short case study: the problem, what I built, and what changed.
         </SectionHeader>
         <ul className="border-b border-ink/10">
           {main.map((p, i) => <ProjectRow key={p.slug} project={p} index={i} onHover={setActive} />)}
         </ul>
 
-        <div className="mt-28">
-          <p data-reveal className="eyebrow">Side research</p>
-          <h3 data-reveal="0.08" className="font-serif font-light text-[clamp(1.8rem,3.6vw,3rem)] leading-tight mt-3 max-w-3xl">
-            Navigating by data: testing whether the gold market can be predicted.
-          </h3>
-          <p data-reveal="0.12" className="mt-4 text-ink/60 max-w-xl">
-            Self-directed research in Pine Script and JavaScript. The honest answer is mostly “no”, and that’s the point.
-          </p>
-          <ul className="mt-12 border-b border-ink/10">
-            {side.map((p, i) => <ProjectRow key={p.slug} project={p} index={main.length + i} onHover={setActive} />)}
-          </ul>
+        {/* All self-directed research folds into one entry */}
+        <div data-reveal className="mt-16 grid md:grid-cols-[4rem_1fr] gap-4 md:gap-4 rounded-xl border border-ink/10 bg-night-900/60 p-6 md:p-8">
+          <span className="font-mono text-xs text-gold/80">{String(main.length + 1).padStart(2, '0')}</span>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70">Data &amp; research · Self-directed</p>
+            <h3 className="font-serif font-light text-[clamp(1.5rem,3vw,2.4rem)] leading-tight mt-2">
+              Testing trading ideas with data, honestly
+            </h3>
+            <p className="mt-3 text-ink/60 max-w-2xl leading-relaxed">
+              Pine Script indicators and a JavaScript backtesting toolkit that check common gold-market strategies against
+              thousands of real candles, and report the results even when the answer is “it’s a coin flip”.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              {side.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to={`/projects/${p.slug}`}
+                    onMouseEnter={() => setActive(p)}
+                    onMouseLeave={() => setActive(null)}
+                    className="text-sm text-ink/80 underline underline-offset-4 decoration-ink/25 hover:text-gold hover:decoration-gold transition-colors"
+                  >
+                    {p.name} ↗
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
