@@ -17,7 +17,7 @@ But it helped a lot. I had to actually understand how the salon works, how booki
 
 ## Picking up C# and .NET
 
-Most of what I've built uses React, Node, Express and MongoDB. This year I also did a C# and ASP.NET Core course and built a task management API with it. EF Core, JWT login, user roles and unit tests with xUnit.
+Most of what I've built uses React, Node, Express and MongoDB. This year I also picked up C# and ASP.NET Core and built a task management API with it. EF Core, JWT login, user roles and unit tests with xUnit.
 
 The testing part changed how I write code more than I expected. When you know you have to write tests for something, you naturally start making your functions smaller and simpler.
 
