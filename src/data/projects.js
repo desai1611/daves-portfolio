@@ -11,7 +11,7 @@ export const projects = [
     tags: ['React', 'Vite', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'Cloudflare', 'Railway'],
     liveUrl: 'https://xshairbeauty.nz',
     repoUrl: 'https://github.com/desai1611/xs-hair-beauty',
-    role: 'Full-Stack Developer (industry placement, Jun – Aug 2026). Sole developer from requirements to production: analysis, design, frontend, API, database, security, testing, hosting and domain.',
+    role: 'Full-Stack Developer (industry placement, Jun – Aug 2026). Sole developer from requirements to production: analysis, design, frontend, API, database, security, testing, hosting and domain. Since then the salon calls me whenever they need help with the site.',
     stats: [
       { value: '66', label: 'services and prices mirrored from the salon’s Fresha booking system' },
       { value: '7', label: 'public pages, plus a secure admin dashboard' },

@@ -25,7 +25,7 @@ const roles = [
     company: 'XS Hair & Beauty',
     place: 'Glenfield, Auckland',
     period: 'Jun 2026 – Aug 2026',
-    type: 'Industry placement',
+    type: 'Industry placement · on call for support since',
     link: { to: '/projects/xs-hair-beauty', label: 'Read the case study' },
     points: [
       'Turned a rejected six-page brochure proposal into a full business website, after mapping with the salon manager how the business actually runs: 16 functional requirements, use cases, database schemas and wireframes',
