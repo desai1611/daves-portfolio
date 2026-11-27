@@ -5,9 +5,9 @@ import SectionHeader from './SectionHeader';
 
 const education = [
   {
-    institution: 'Whitecliffe',
-    degree: 'Bachelor of Applied IT (Software Development)',
-    period: '2023 – 2026',
+    institution: 'Whitecliffe College',
+    degree: 'Bachelor of Applied Information Technology (Software Development)',
+    period: 'Oct 2023 – Sep 2026',
     description:
       'Object-oriented programming, modern web frameworks, systems analysis, backend APIs, data structures and agile delivery, finishing with an industry placement building software for a real client.',
     status: 'Graduated',

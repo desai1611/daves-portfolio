@@ -14,8 +14,8 @@ const constellations = [
       ['Next.js', 150, 150], ['Vite', 230, 120], ['Responsive UI', 70, 175],
     ],
     lines: [[0, 1], [1, 2], [2, 4], [2, 3], [3, 5], [5, 0]],
-    all: ['React', 'TypeScript', 'JavaScript', 'Next.js', 'Vite', 'Tailwind CSS', 'React Router', 'State management',
-      'Responsive, mobile-first UI', 'Local SEO'],
+    all: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'React Native', 'Vite',
+      'React Router', 'Responsive, mobile-first UI', 'Local SEO'],
   },
   {
     name: 'Backend',
@@ -25,19 +25,20 @@ const constellations = [
       ['ASP.NET Core', 190, 150], ['C#', 110, 175], ['EF Core', 30, 130],
     ],
     lines: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 0]],
-    all: ['Node.js', 'Express', 'REST APIs', 'C#', 'ASP.NET Core', 'EF Core', 'JWT authentication', 'Role-based access',
+    all: ['Node.js', 'Express', 'REST APIs', 'C#', 'ASP.NET Core', '.NET 9', 'Entity Framework Core', 'JWT authentication', 'Role-based access control',
       'API security (Helmet, CORS, rate limiting, validation)', 'PDFKit', 'Nodemailer'],
   },
   {
     name: 'Data, testing & DevOps',
     latin: 'Deployus',
     stars: [
-      ['MongoDB', 60, 150], ['Jest', 40, 70], ['xUnit', 125, 110],
-      ['GitHub Actions', 170, 40], ['Cloudflare', 235, 95], ['Railway', 205, 175],
+      ['MongoDB', 60, 150], ['SQL Server', 40, 70], ['xUnit', 125, 110],
+      ['GitHub Actions', 170, 40], ['Docker', 235, 95], ['Cloudflare', 205, 175],
     ],
     lines: [[1, 0], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
-    all: ['MongoDB', 'Mongoose', 'Jest', 'Supertest', 'Vitest', 'Testing Library', 'xUnit', 'Git & GitHub', 'GitHub Actions CI',
-      'Cloudflare', 'Railway', 'Vercel', 'Custom domains & DNS', 'Google Search Console'],
+    all: ['MongoDB (Atlas)', 'SQL Server', 'Mongoose', 'Jest', 'Supertest', 'Vitest', 'Testing Library', 'xUnit', 'Postman',
+      'Git & GitHub', 'GitHub Actions CI/CD', 'Docker (basic)', 'Cloudflare', 'Railway', 'Vercel', 'Google Search Console',
+      'AI-assisted development (Claude, Cursor)'],
   },
 ];
 

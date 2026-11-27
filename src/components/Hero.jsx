@@ -26,15 +26,16 @@ const Hero = () => {
         <div className="max-w-3xl">
           <p data-h="deva" className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="font-deva text-2xl text-gold">ध्रुव</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink/60">Dhruv Desai · Full-stack developer · Auckland</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink/60">Dhruv Desai · Software engineer · Auckland</span>
           </p>
           <h1 className="font-serif font-light text-[clamp(2.8rem,7.5vw,7rem)] leading-[0.98] tracking-[-0.02em] mt-4">
             <span className="block overflow-hidden pb-1"><span data-h="line" className="block">I build web apps</span></span>
             <span className="block overflow-hidden pb-2"><span data-h="line" className="block italic text-gold">businesses rely on.</span></span>
           </h1>
           <p data-h="fade" className="mt-6 text-ink/75 text-base md:text-lg leading-relaxed max-w-2xl">
-            Full-stack developer working across <span className="text-ink">React, Node.js and .NET</span>. I designed, built
-            and still run the live website for <span className="text-ink">XS Hair &amp; Beauty</span>, from the database to the domain.
+            Full-stack software engineer working across <span className="text-ink">React, Next.js, Node.js and .NET</span>.
+            I’m building <span className="text-ink">Noodlify</span>, a financial intelligence platform, at MVP Studio, and I
+            designed, built and launched <span className="text-ink">xshairbeauty.nz</span> from the database to the domain.
           </p>
           <p data-h="fade" className="mt-3 text-ink/50 text-sm md:text-base leading-relaxed max-w-2xl">
             Dhruv is Sanskrit for the pole star: the one fixed point you can navigate by. Dependable is the plan.
@@ -44,7 +45,7 @@ const Hero = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-gold" />
             </span>
-            Available now for full-time roles and freelance projects
+            Open to full-time roles and freelance projects
           </p>
           <div data-h="fade" className="mt-6 flex flex-wrap items-center gap-3">
             <a

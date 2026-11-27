@@ -11,7 +11,7 @@ export const projects = [
     tags: ['React', 'Vite', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'Cloudflare', 'Railway'],
     liveUrl: 'https://xshairbeauty.nz',
     repoUrl: 'https://github.com/desai1611/xs-hair-beauty',
-    role: 'Sole developer, from first wireframe to production: requirements, design, frontend, API, database, hosting, domain and ongoing maintenance. Started as my industry placement; I still look after the site.',
+    role: 'Full-Stack Developer (industry placement, Jun – Aug 2026). Sole developer from requirements to production: analysis, design, frontend, API, database, security, testing, hosting and domain.',
     stats: [
       { value: '66', label: 'services and prices mirrored from the salon’s Fresha booking system' },
       { value: '7', label: 'public pages, plus a secure admin dashboard' },
@@ -20,7 +20,8 @@ export const projects = [
     ],
     overview: [
       'The problem: XS Hair & Beauty is a busy neighbourhood salon in Glenfield. Customers couldn’t easily see services and prices or book online, and the owner had no way to update offers, photos or prices without paying someone each time.',
-      'What I did: I spent the first weeks on requirements, data modelling and wireframes with the salon, then built and launched the full site. Booking goes through Fresha, the salon’s existing booking platform, so nothing gets double-booked, and every enquiry lands in an admin inbox the owner can action.',
+      'What I did: the original brief was a six-page brochure site, and it was rejected. Instead of just building pages, I sat with the salon manager and mapped how the business actually runs, captured in 16 functional requirements, use cases, database schemas and wireframes. That turned the brochure into a full business website.',
+      'Then I built and launched it end to end. Booking goes through Fresha, the salon’s existing booking platform, so nothing gets double-booked, and every enquiry lands in an admin inbox the owner can action.',
     ],
     features: [
       'Seven public pages (Home, Hair Services, Beauty Services, Products, Reviews, Contact, Terms), fast and mobile-first',

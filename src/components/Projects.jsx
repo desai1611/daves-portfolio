@@ -77,7 +77,8 @@ const Projects = () => {
             </h3>
             <p className="mt-3 text-ink/60 max-w-2xl leading-relaxed">
               Pine Script indicators and a JavaScript backtesting toolkit that check common gold-market strategies against
-              thousands of real candles, and report the results even when the answer is “it’s a coin flip”.
+              thousands of real candles, and report the results even when the answer is “it’s a coin flip”. The same finance
+              and markets knowledge now feeds into my work on Noodlify at MVP Studio.
             </p>
             <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
               {side.map((p) => (

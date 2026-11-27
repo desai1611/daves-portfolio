@@ -8,9 +8,10 @@ const statement =
 
 const facts = [
   ['Based in', 'Auckland, New Zealand'],
-  ['Available', 'Full-time roles · freelance'],
-  ['Stack', 'React · Node.js · .NET · TypeScript'],
-  ['Degree', 'Bachelor of Applied IT (Software Dev), Whitecliffe, 2026'],
+  ['Now', 'Software Engineer, MVP Studio'],
+  ['Open to', 'Full-time roles · freelance'],
+  ['Stack', 'React · Next.js · Node.js · .NET'],
+  ['Degree', 'BAppIT (Software Development), Whitecliffe, 2026'],
 ];
 
 const About = () => {
@@ -43,17 +44,19 @@ const About = () => {
         <div className="mt-20 grid md:grid-cols-2 gap-14">
           <div className="space-y-5 text-ink/70 leading-relaxed">
             <p data-reveal>
-              I’m a full-stack developer in Auckland and a 2026 graduate of Whitecliffe’s Bachelor of Applied IT (Software
-              Development). I build web apps where a clear, fast interface sits on top of reliable, well-tested server logic.
+              I’m a software engineer in Auckland who loves understanding how people really work, then building software
+              around it. I graduated in 2026 with a Bachelor of Applied Information Technology (Software Development) from
+              Whitecliffe.
             </p>
             <p data-reveal>
-              My strongest work is real client work. I planned, built and launched the website for XS Hair &amp; Beauty, and I
-              still run it: hosting, domain, updates and fixes. I’m now building their booking and business management system.
+              Right now I’m an R&amp;D contributor at MVP Studio, building Noodlify, a financial intelligence platform for global
+              investors, where my background in finance and trading is genuinely useful. Before that I turned a salon’s brochure
+              brief into xshairbeauty.nz, a full business website I planned, built and launched end to end.
             </p>
             <p data-reveal>
-              Day to day I work in React, Node.js, Express and MongoDB, and I’ve added C#, ASP.NET Core, EF Core and xUnit to
-              that. I care about planning before coding, small testable functions, and reading how an app already works before
-              changing it.
+              I work across React, Next.js and TypeScript on the front end, and Node.js, Express, C# and ASP.NET Core on the back
+              end, with MongoDB and SQL Server. I care about planning before coding, small testable functions, and reading how an
+              app already works before changing it.
             </p>
           </div>
 
